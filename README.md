@@ -6,6 +6,38 @@ systematic strategy: **cost-accounting correctness is prioritized over visual
 polish, and every assumption is an explicit, documented parameter — not a
 hardcoded constant.**
 
+## What this does, in plain words
+
+Imagine a trading strategy that works great with a small amount of money. The
+question this toolkit answers is: **how much money can you actually run before
+your own trading ruins the returns?**
+
+When you trade bigger, your own orders push the price against you (you buy and
+the price ticks up, you sell and it ticks down). That cost — "market impact" —
+grows with size, so a strategy that looks brilliant on $10M might be mediocre on
+$1B and unprofitable on $10B.
+
+The toolkit does four things:
+
+1. **Estimates how much trading moves prices.** It downloads daily stock data
+   and measures how much prices swing on busier-than-usual trading days, using
+   that as a stand-in for trading cost. *(This is a rough public-data proxy, not
+   your real trade costs — the code says so loudly and often.)*
+2. **Runs a sample trading strategy** (buy recent winners — "momentum") and
+   reports how it did: annual return, Sharpe ratio (return per unit of risk),
+   and volatility.
+3. **Shows how performance decays as the money grows.** For account sizes from
+   $1M to $10B it subtracts the trading-cost drag and plots how the Sharpe falls,
+   then estimates the **capacity** — the size where the strategy is only half as
+   good as it was when tiny.
+4. **Checks whether running several strategies together helps.** It does — but
+   only because mixing strategies smooths the ups and downs, *not* because it
+   makes trading any cheaper. The code is careful to model this honestly.
+
+Bonus: it also includes a tool that examines individual trades to find what's
+broken. That tool revealed the original strategy's "short" bets were losing
+money, and fixing it nearly doubled the Sharpe (see results below).
+
 ## Headline results (50 liquid S&P 500 names, 5-year window)
 
 The included cross-sectional momentum strategy is backtested gross of impact,
